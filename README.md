@@ -18,6 +18,16 @@ Staff run `/robberyCreator` (needs the ace set in `Config.Creator`, `command` by
 
 Everything is saved in MySQL. The four `kora_robberies_*` tables are created automatically on start by kora_sql (nothing to import). On a first install they are filled with the bundled example lists, shells, houses and stores; existing tables are never re-seeded, so rows you delete stay deleted.
 
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_sql`, `kora_core`, `kora_interior`, `kora_target`.
+3. Add `ensure kora_robberies` to your `server.cfg`. The `kora_robberies_*` tables are created on first start.
+
+## Configuration
+
+Edit `shared/config.lua`: `Config.Robberies.House.defaults` (minimum police, cooldown, `robberyTime`, prop and step limits, `debug`), `Config.Creator` (the `/robberyCreator` command and the ace staff need) and `Config.Robberies.Store` (store robbery defaults). Houses, shells and item lists are made in the in-game creator, not in the config.
+
 ## Robbing a house
 - Every house door gets a **Break in** target. It needs the break-in item: the shell's default (`defaults.breakItem` in the config unless you set one on the shell), or the house's own. A house with the security system on also needs the security item and sends `TriggerEvent('kora_robberies:houseAlert', { house, label, coords })` on break-in: hook your dispatch to it.
 - The server checks the minimum police, the allowed hours and the state, and a house's state is lost when the resource restarts (every house is available again).

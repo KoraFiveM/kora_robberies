@@ -11,6 +11,7 @@ dependency 'kora_lib'
 dependency 'kora_sql'
 dependency 'kora_core'
 dependency 'kora_interior'
+dependency 'kora_target'
 
 shared_scripts {
     '@kora_lib/init.lua',
