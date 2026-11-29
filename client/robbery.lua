@@ -4,9 +4,7 @@ local doors = {}        -- house id -> target zone on its door
 local inside = nil      -- while in a house: { id, house, spawned, objects, exitZone, states, searching }
 local houseStates = {}  -- house id -> { state = 'open' | 'cooldown', remaining = ms, at = GetGameTimer() }; none = available
 
-local function notify(message, kind)
-    Kora.notify.send({ title = Kora.lang('robbery'), message = message, type = kind or 'error' })
-end
+local notify = Kora.notify.scope(function() return Kora.lang('robbery') end, 'error')
 
 local function removeZone(id)
     if id then pcall(function() exports.kora_target:removeZone(id) end) end

@@ -5,9 +5,7 @@ local defaults = Config.Robberies.House.defaults
 local robberyTime = math.floor((defaults.robberyTime or (1000 * 60) * 15) / 1000) -- seconds
 local advance
 
-local function notify(src, message, kind)
-    Kora.notify.send(src, { title = Kora.lang('robbery_title'), message = message, type = kind or 'error' })
-end
+local notify = Kora.notify.scope(function() return Kora.lang('robbery_title') end, 'error')
 
 local function itemLabel(name)
     local info = itemEntry(allItems(), name)

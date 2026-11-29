@@ -54,7 +54,6 @@ Used in code but not declared as a dependency:
 | --- | --- |
 | `kora_target` | Door, prop, register and safe interaction zones (client) |
 | An inventory exposing the `qb-inventory` exports | `HasItem`, `RemoveItem` and `AddItem`, called as `exports['qb-inventory']` on server and client |
-| `qb-minigames` (optional) | `Skillbar()` after a register progress bar. If the call errors (not running) the skill check is skipped |
 | `qb-core` (optional) | `GetShared('Items')` is tried first, with `kora_core` as fallback |
 | `kora_inventory` | Item images in the creator are loaded from `nui://kora_inventory/images/` |
 

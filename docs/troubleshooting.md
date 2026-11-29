@@ -13,5 +13,5 @@ sidebar_position: 13
 - **Props have no search target** - the prop has no item list, or the list is empty.
 - **Items not given or missing** - the item is not in your inventory item list, or the inventory does not provide the `qb-inventory` exports.
 - **House stays open or cooldown disappears after restart** - house and store state is memory only.
-- **Register skill check never appears** - `qb-minigames` is not running; the check is skipped.
+- **Register skill check never appears** - another minigame is already open, so the skill check errors and is skipped.
 - **Texts are English only** - there are no locale files.

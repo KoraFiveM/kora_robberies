@@ -158,11 +158,11 @@ Feature: kora_robberies — Crime
   @kora_robberies @checklist @checklist:kora_robberies:store-rob-register @cat:crime
   Scenario: Rob a store register
     """
-    Checklist test: Target a register ('Rob Register'): progress bar, skill check (qb-minigames if running), cash 50-200; needs min police (2 default).
+    Checklist test: Target a register ('Rob Register'): progress bar, skill check (Kora.minigames skillbar), cash 50-200; needs min police (2 default).
     """
     When I manually: go to a store register and select the Rob Register target
     Then a progress bar should run
-    And I confirm: a skill check appears (only applies when qb-minigames is running)
+    And I confirm: a skill check appears
     And I confirm: I receive between $50 and $200 cash
     And I confirm: the robbery is refused when fewer than 2 police (the default minimum) are online
 

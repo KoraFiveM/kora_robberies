@@ -10,7 +10,7 @@ Stores are built on the Stores page of the [Creator](./creator.md). The server c
 ## Registers
 
 1. The player selects the register target (default label Rob Register). The server starts a robbery with the register's saved duration, animation and blocked controls.
-2. The client plays the progress bar, then the `qb-minigames` skillbar if it is running (it is skipped if the export errors).
+2. The client plays the progress bar, then the kora_lib `skillbar` minigame (it is skipped if the minigame errors, for example when another one is open).
 3. The server pays random cash between `registerCash.min` and `registerCash.max` as the `cashItem` item. Finishing more than 1 second early is refused.
 4. The register stays empty for `resetTime`. A player can only work on one register at a time, and one register is robbed by one player at a time.
 5. After a successful register, the register's own sticky note chance rolls. A hit gives one `stickyNoteItem` with item metadata `code`.

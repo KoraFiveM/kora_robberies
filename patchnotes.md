@@ -1,2 +1,4 @@
+- Unreleased
+  - use `Kora.notify.scope`, `Kora.stream.loadModel` and `Kora.minigames.play('skillbar')` instead of local copies and the qb-minigames export (requires kora_lib with `Kora.notify.scope`)
 - 0.2.2
   - added version check
