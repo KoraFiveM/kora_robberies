@@ -133,7 +133,7 @@ local function loadStores()
                     label = Kora.lang('blow_up_safe'),
                     onSelect = function() busyWith(function() blowSafe(storeId, index, coords) end) end,
                     canInteract = function()
-                        return not working and not stateOf(storeId, 'safes', index) and exports['qb-inventory']:HasItem(defaults.thermiteItem)
+                        return not working and not stateOf(storeId, 'safes', index) and Kora.bridge.hasItem(defaults.thermiteItem)
                     end,
                 },
                 {
