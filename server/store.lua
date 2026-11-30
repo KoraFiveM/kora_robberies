@@ -65,7 +65,7 @@ end
 
 local function pay(src, range)
     local amount = math.random(range.min, range.max)
-    return exports['qb-inventory']:AddItem(src, defaults.cashItem, amount) and amount or nil
+    return Kora.bridge.addItem(src, defaults.cashItem, amount) and amount or nil
 end
 
 local function stickyCode(storeId)
@@ -148,7 +148,7 @@ Kora.callback.register('kora_robberies:register:finish', function(src, storeId, 
 
     notify(src, Kora.lang('cash_taken', amount), 'success')
     if math.random(100) <= (spot.stickyChance or 0) then
-        exports['qb-inventory']:AddItem(src, defaults.stickyNoteItem, 1, nil, { code = stickyCode(storeId) })
+        Kora.bridge.addItem(src, defaults.stickyNoteItem, 1, nil, { code = stickyCode(storeId) })
         notify(src, Kora.lang('sticky_note_found'), 'success')
     end
     return true
@@ -202,7 +202,7 @@ Kora.callback.register('kora_robberies:safe:blow', function(src, storeId, index)
 
     local safe, err = closedSafe(src, storeId, index)
     if not safe then return false, err end
-    if not exports['qb-inventory']:RemoveItem(src, defaults.thermiteItem, 1) then return false, Kora.lang('you_need_thermite') end
+    if not Kora.bridge.removeItem(src, defaults.thermiteItem, 1) then return false, Kora.lang('you_need_thermite') end
 
     local time = math.random(defaults.blowTime.min, defaults.blowTime.max)
     safe.blowing = true

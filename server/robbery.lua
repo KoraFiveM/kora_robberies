@@ -109,7 +109,7 @@ local function checkBreakIn(src, house, setup)
 
     local missing = {}
     for _, need in ipairs(requiredItems(house, setup)) do
-        if not exports['qb-inventory']:HasItem(src, need.item, need.amount) then
+        if not Kora.bridge.hasItem(src, need.item, need.amount) then
             missing[#missing + 1] = itemLabel(need.item)
         end
     end
@@ -167,7 +167,7 @@ Kora.callback.register('kora_robberies:breakin', function(src, houseId)
         if not ok then return false, message end
 
         local needs = requiredItems(house, setup)
-        if defaults.consumeBreakItem and not exports['qb-inventory']:RemoveItem(src, needs[1].item, 1) then
+        if defaults.consumeBreakItem and not Kora.bridge.removeItem(src, needs[1].item, 1) then
             return false, Kora.lang('you_need') .. itemLabel(needs[1].item) .. '.'
         end
 
@@ -240,7 +240,7 @@ Kora.callback.register('kora_robberies:prop:finish', function(src, houseId, inde
     end
 
     local entry = list.items[math.random(#list.items)]
-    if not exports['qb-inventory']:AddItem(src, entry.item, entry.amount) then
+    if not Kora.bridge.addItem(src, entry.item, entry.amount) then
         releaseProp(houseId, index)
         return false, Kora.lang('you_cannot_carry_that')
     end
