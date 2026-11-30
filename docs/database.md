@@ -16,7 +16,7 @@ Declared in `server/schema.lua` and created by `Kora.sql.ensureTables` on start 
 
 ## Seeding
 
-On the first start where a table does not exist, bundled example rows are inserted: 108 houses, 11 lists, 6 shell setups and 19 stores (checked by `test/schema.lua`). Existing tables are never re-seeded, so deleted rows stay deleted.
+On the first start where a table does not exist, bundled example rows are inserted: 108 houses, 11 lists, 6 shell setups and 19 stores (checked by `.workspace/test/schema.lua`). Existing tables are never re-seeded, so deleted rows stay deleted.
 
 ## Loading
 
