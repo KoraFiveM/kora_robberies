@@ -4,13 +4,14 @@ lua54 'yes'
 
 name 'kora_robberies'
 author 'Kora'
-version '0.2.2'
+version '1.0.0'
 description 'Robbery creator: house robberies (item lists, reusable shell setups, houses) and store robberies (registers, safes)'
 
 dependency 'kora_lib'
 dependency 'kora_sql'
 dependency 'kora_core'
 dependency 'kora_interior'
+dependency 'kora_target'
 
 shared_scripts {
     '@kora_lib/init.lua',
