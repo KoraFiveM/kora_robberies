@@ -21,7 +21,7 @@ Current version: see `version` in `fxmanifest.lua`.
 
 ## Requirements
 
-Declared in `fxmanifest.lua`: `kora_lib`, `kora_sql`, `kora_core`, `kora_interior`. Used but not declared: `kora_target`, an inventory that provides the `qb-inventory` exports, and optionally `qb-minigames`. Details in [Installation](./installation.md).
+Declared in `fxmanifest.lua`: `kora_lib`, `kora_sql`, `kora_core`, `kora_interior`. Used but not declared: `kora_target`, and an inventory that provides the `qb-inventory` exports. Details in [Installation](./installation.md).
 
 ## Documentation map
 

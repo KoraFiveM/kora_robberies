@@ -1,9 +1,7 @@
 local defaults = Config.Robberies.Store.defaults
 local State = {}
 
-local function notify(src, message, kind)
-    Kora.notify.send(src, { title = Kora.lang('robbery_title'), message = message, type = kind or 'error' })
-end
+local notify = Kora.notify.scope(function() return Kora.lang('robbery_title') end, 'error')
 
 local function stateOf(storeId)
     State[storeId] = State[storeId] or { registers = {}, safes = {} }

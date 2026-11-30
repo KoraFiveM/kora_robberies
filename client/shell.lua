@@ -59,10 +59,7 @@ function SpawnProp(model, world, heading)
     if not (ok and type(entity) == 'number' and DoesEntityExist(entity)) then
         local hash = joaat(model)
         if not IsModelInCdimage(hash) then return nil end
-        RequestModel(hash)
-        local waited = 0
-        while not HasModelLoaded(hash) and waited < 3000 do Wait(50) waited = waited + 50 end
-        if not HasModelLoaded(hash) then return nil end
+        if not Kora.stream.loadModel(hash, nil, { timeout = 3000 }) then return nil end
         entity = CreateObjectNoOffset(hash, world.x, world.y, world.z, false, false, false)
         SetModelAsNoLongerNeeded(hash)
         if not DoesEntityExist(entity) then return nil end

@@ -34,7 +34,7 @@ Shell keys come from the label in `config.lua` ('Tier 1 House' -> `tier_1_house`
 
 ## Stores (from kora_storerobbery)
 Build them in `/robberyCreator` on the **Stores** page. A store has a name, its own **minimum police**, **registers** and **safes**.
-- **Registers:** aim and place as many as you like. A register uses the same settings as a prop (target text, progress text, time, animation, blocked controls) and has its own **sticky note chance**. Robbing one is a progress bar, then the skill check (`qb-minigames`, skipped if it is not running), then cash.
+- **Registers:** aim and place as many as you like. A register uses the same settings as a prop (target text, progress text, time, animation, blocked controls) and has its own **sticky note chance**. Robbing one is a progress bar, then the skill check (the built-in kora_lib skillbar), then cash.
 - **Safes:** aim and place. A sticky note carries the store's safe code, which opens any safe in that store. Without it, **Blow Up Safe** uses a thermite and, when it has burned, **Retrieve Loot** gives the cash.
 - A robbed register or safe stays empty for `resetTime`. Cash amounts, items and the thermite time are in `Config.Robberies.Store.defaults`.
 - The stores table is created automatically on start (first-install example stores are included).

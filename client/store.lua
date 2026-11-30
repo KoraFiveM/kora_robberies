@@ -4,9 +4,7 @@ local zones = {}
 local states = {}      -- store id -> { registers = { [i] = 'busy' | 'robbed' }, safes = { [i] = 'blowing' | 'blown' | 'robbed' } }
 local working = false  -- this player is in the middle of something
 
-local function notify(message, kind)
-    Kora.notify.send({ title = Kora.lang('robbery'), message = message, type = kind or 'error' })
-end
+local notify = Kora.notify.scope(function() return Kora.lang('robbery') end, 'error')
 
 local function stateOf(storeId, kind, index)
     return states[storeId] and states[storeId][kind][index]
@@ -40,9 +38,8 @@ local function robRegister(storeId, index)
 
     local done = progress(started.label, started.duration, started.anim, started.disable)
     if done then
-        -- the skill check; if qb-minigames is not running it is skipped
-        local ok, passed = pcall(function() return exports['qb-minigames']:Skillbar() end)
-        done = not ok or passed
+        local ok, result = pcall(Kora.minigames.play, 'skillbar')
+        done = not ok or (type(result) == 'table' and result.success == true)
     end
     if not done then
         TriggerServerEvent('kora_robberies:register:cancel', storeId, index)
