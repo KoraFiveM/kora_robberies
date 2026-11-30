@@ -1,6 +1,6 @@
 # kora_robberies agent guide
 
-`kora_robberies` is a Kora robbery resource with an in-game creator: staff build item lists, shell setups, houses and stores in a `kora_lib` NUI app (`/robberyCreator`), and players rob houses (props inside spawned shells) and stores (registers and safes). Layout: `fxmanifest.lua`, `config.lua`, `shared/` (limits, shell keys), `server/` (schema and seed data, validation in `rules.lua`, data store, creator callbacks, house and store robbery logic), `client/` (creator app, shell spawning, house and store interaction), `fft_hooks_server.lua` (optional test hooks), `items/` (item definitions), `test/` and `tests/`.
+`kora_robberies` is a Kora robbery resource with an in-game creator: staff build item lists, shell setups, houses and stores in a `kora_lib` NUI app (`/robberyCreator`), and players rob houses (props inside spawned shells) and stores (registers and safes). Layout: `fxmanifest.lua`, `config.lua`, `shared/` (limits, shell keys), `server/` (schema and seed data, validation in `rules.lua`, data store, creator callbacks, house and store robbery logic), `client/` (creator app, shell spawning, house and store interaction), `fft_hooks_server.lua` (optional test hooks), `items/` (item definitions), `.workspace/test/` and `tests/`.
 
 ## Documentation
 
@@ -14,7 +14,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
