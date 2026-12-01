@@ -55,7 +55,7 @@ Player actions are rate limited per player (break-in 2 s, search and register 0.
 
 ## FFT hooks
 
-`fft_hooks_server.lua` is loaded last and returns immediately unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`; `fftAction` only works when called by the resource named `fft` for a player whose state bag `fftSession` is a string. Actions: `house`, `store` (read-only summaries), `claim`, `cooldown` (30 to 300 seconds) and `reset`, all limited to untouched houses claimed by that tester. Use is for automated testing only.
+`server/fft_hooks_server.lua` is loaded last and returns immediately unless the convar `fft_kora_hooks` is `true`. When enabled it exports `fftVersion` and `fftAction`; `fftAction` only works when called by the resource named `fft` for a player whose state bag `fftSession` is a string. Actions: `house`, `store` (read-only summaries), `claim`, `cooldown` (30 to 300 seconds) and `reset`, all limited to untouched houses claimed by that tester. Use is for automated testing only.
 
 ## Events from other resources
 

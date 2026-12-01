@@ -10,8 +10,8 @@
       "client/store.lua"
     ],
     "server": [
-      "fft_hooks_server.lua",
-      "kora_versioncheck.lua",
+      "server/fft_hooks_server.lua",
+      "server/kora_versioncheck.lua",
       "server/_functions.lua",
       "server/creator.lua",
       "server/data.lua",
@@ -49,7 +49,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],

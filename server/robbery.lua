@@ -257,5 +257,5 @@ RegisterNetEvent('kora_robberies:prop:cancel', function(houseId, index)
     if state and state.busyBy == src then releaseProp(houseId, index) end
 end)
 
--- FFT seam: used only by fft_hooks_server.lua (inert unless fft_kora_hooks is true).
+-- FFT seam: used only by server/fft_hooks_server.lua (inert unless fft_kora_hooks is true).
 RobberyFFT = { States = States, Sessions = Sessions, setState = setState }
