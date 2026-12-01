@@ -75,4 +75,4 @@ Used in code but not declared as a dependency:
 4. On first start nothing needs importing: the four tables are created and seeded (see [Database](./database.md)).
 5. Hook your dispatch to the `kora_robberies:houseAlert` server event if you use security-system houses. See [Events and callbacks](./events.md).
 
-The resource tests (`.workspace/test/schema.lua`, run from the resource directory with `lua .workspace/test/schema.lua`) only check that the schema and seed rows are declared. `tests/checklist-crime.feature` holds manual `kora_qa` scenarios.
+The resource tests (`.workspace/test/schema.lua`, run from the resource directory with `lua .workspace/test/schema.lua`) only check that the schema and seed rows are declared.
