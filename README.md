@@ -50,4 +50,4 @@ Build them in `/robberyCreator` on the **Stores** page. A store has a name, its 
 - The stores table is created automatically on start (first-install example stores are included).
 - The server checks the distance, the police and who is robbing what. Only positions and settings go to players; the chances and the safe code never do.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [.workspace/docs/](.workspace/docs/index.md).
