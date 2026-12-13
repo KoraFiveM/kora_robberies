@@ -1,8 +1,8 @@
 -- Turns the shells in config.lua into an ordered list with a stable key each, made from its label:
 -- 'Tier 1 House' -> 'tier_1_house'. Renaming a label in the config renames the key, so a saved setup
 -- would no longer match it. Change the label's wording only on purpose.
-HouseShells = {}      -- ordered: { key, label, spawn }
-HouseShellByKey = {}  -- key -> the same entry
+HouseShells = {} -- ordered: { key, label, spawn }
+HouseShellByKey = {} -- key -> the same entry
 
 local function slug(label)
     local base = tostring(label):lower():gsub('[^%w]+', '_'):gsub('^_+', ''):gsub('_+$', '')

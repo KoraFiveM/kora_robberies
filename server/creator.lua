@@ -16,19 +16,25 @@ end
 
 local function byLabel(a, b)
     local la, lb = a.label:lower(), b.label:lower()
-    if la ~= lb then return la < lb end
+    if la ~= lb then
+        return la < lb
+    end
     return a.id < b.id
 end
 
 local function payload()
     local shared, items = allItems(), {}
     local function track(name)
-        if name and items[name] == nil then items[name] = itemEntry(shared, name) or false end
+        if name and items[name] == nil then
+            items[name] = itemEntry(shared, name) or false
+        end
     end
 
     local lists = {}
     for id, list in pairs(Lists) do
-        for _, entry in ipairs(list.items) do track(entry.item) end
+        for _, entry in ipairs(list.items) do
+            track(entry.item)
+        end
         lists[#lists + 1] = { id = id, label = list.label, items = list.items }
     end
     table.sort(lists, byLabel)
@@ -61,12 +67,16 @@ adminCallback('kora_robberies:creator:lists:create', function(_, label)
     end
 
     local count = 0
-    for _ in pairs(Lists) do count = count + 1 end
+    for _ in pairs(Lists) do
+        count = count + 1
+    end
     if count >= Limits.lists then
         return fail(Kora.lang('list_limit', Limits.lists))
     end
 
-    local id = makeId(label, function(candidate) return Lists[candidate] ~= nil end)
+    local id = makeId(label, function(candidate)
+        return Lists[candidate] ~= nil
+    end)
     local ok, err = SaveList(id, { label = label, items = {} })
     if not ok then
         return fail(err or Kora.lang('save_failed'))
@@ -84,7 +94,9 @@ adminCallback('kora_robberies:creator:lists:items', function(_, id, items)
     end
 
     local clean, err = cleanItems(items, list.items)
-    if not clean then return fail(err) end
+    if not clean then
+        return fail(err)
+    end
 
     local ok, saveErr = SaveList(id, { label = list.label, items = clean })
     if not ok then
@@ -100,8 +112,12 @@ adminCallback('kora_robberies:creator:lists:search', function(_, query, id)
     end
 
     local inList = {}
-    for _, entry in ipairs(list.items) do inList[entry.item] = true end
-    return searchItems(query, function(name) return inList[name] == true end)
+    for _, entry in ipairs(list.items) do
+        inList[entry.item] = true
+    end
+    return searchItems(query, function(name)
+        return inList[name] == true
+    end)
 end)
 
 adminCallback('kora_robberies:creator:lists:delete', function(_, id)
@@ -122,7 +138,9 @@ local function updateSetup(key, change)
 
     local setup = copyTable(Setups[key] or { props = {} })
     local err = change(setup)
-    if err then return fail(err) end
+    if err then
+        return fail(err)
+    end
 
     local ok, saveErr = SaveSetup(key, setup)
     if not ok then
@@ -134,7 +152,9 @@ end
 adminCallback('kora_robberies:creator:shells:exit', function(_, key, offset)
     return updateSetup(key, function(setup)
         local clean, err = cleanExit(offset)
-        if not clean then return err end
+        if not clean then
+            return err
+        end
         setup.exit = clean
     end)
 end)
@@ -142,7 +162,9 @@ end)
 adminCallback('kora_robberies:creator:shells:props', function(_, key, props)
     return updateSetup(key, function(setup)
         local clean, err = cleanProps(props)
-        if not clean then return err end
+        if not clean then
+            return err
+        end
         setup.props = clean
     end)
 end)
@@ -150,7 +172,9 @@ end)
 adminCallback('kora_robberies:creator:shells:breakItem', function(_, key, item)
     return updateSetup(key, function(setup)
         local clean, err = cleanBreakItem(item)
-        if err then return err end
+        if err then
+            return err
+        end
         setup.breakItem = clean
     end)
 end)
@@ -173,7 +197,9 @@ local function updateHouse(id, change)
     end
 
     local updated, err = change(copyTable(house))
-    if not updated then return fail(err) end
+    if not updated then
+        return fail(err)
+    end
 
     local ok, saveErr = SaveHouse(id, updated)
     if not ok then
@@ -185,7 +211,9 @@ end
 local function defaultHouseLabel(shellKey)
     local count = 1
     for _, house in pairs(Houses) do
-        if house.shell == shellKey then count = count + 1 end
+        if house.shell == shellKey then
+            count = count + 1
+        end
     end
     return ('%s %d'):format(HouseShellByKey[shellKey].label, count):sub(1, 48)
 end
@@ -195,10 +223,14 @@ adminCallback('kora_robberies:creator:houses:create', function(_, shellKey, coor
         return fail(Kora.lang('pick_a_shell'))
     end
     local entrance, err = cleanEntrance(coords)
-    if not entrance then return fail(err) end
+    if not entrance then
+        return fail(err)
+    end
     label = trim(label, 48) or defaultHouseLabel(shellKey)
 
-    local id = makeId(label, function(candidate) return Houses[candidate] ~= nil end)
+    local id = makeId(label, function(candidate)
+        return Houses[candidate] ~= nil
+    end)
     local ok, saveErr = SaveHouse(id, newHouse(label, shellKey, entrance))
     if not ok then
         return fail(saveErr or Kora.lang('save_failed'))
@@ -218,7 +250,9 @@ end)
 adminCallback('kora_robberies:creator:houses:coords', function(_, id, coords)
     return updateHouse(id, function(house)
         local entrance, err = cleanEntrance(coords)
-        if not entrance then return nil, err end
+        if not entrance then
+            return nil, err
+        end
         house.coords = entrance
         return house
     end)
@@ -242,7 +276,9 @@ local function updateStore(id, change)
     end
 
     local updated, err = change(copyTable(store))
-    if not updated then return fail(err) end
+    if not updated then
+        return fail(err)
+    end
 
     local ok, saveErr = SaveStore(id, updated)
     if not ok then
@@ -257,7 +293,9 @@ adminCallback('kora_robberies:creator:stores:create', function(_, label)
         return fail(Kora.lang('enter_a_name_for_the_store'))
     end
 
-    local id = makeId(label, function(candidate) return Stores[candidate] ~= nil end)
+    local id = makeId(label, function(candidate)
+        return Stores[candidate] ~= nil
+    end)
     local ok, err = SaveStore(id, newStore(label))
     if not ok then
         return fail(err or Kora.lang('save_failed'))
@@ -277,7 +315,9 @@ end)
 adminCallback('kora_robberies:creator:stores:registers', function(_, id, list)
     return updateStore(id, function(store)
         local clean, err = cleanRegisters(list)
-        if not clean then return nil, err end
+        if not clean then
+            return nil, err
+        end
         store.registers = clean
         return store
     end)
@@ -286,7 +326,9 @@ end)
 adminCallback('kora_robberies:creator:stores:safes', function(_, id, list)
     return updateStore(id, function(store)
         local clean, err = cleanSafes(list)
-        if not clean then return nil, err end
+        if not clean then
+            return nil, err
+        end
         store.safes = clean
         return store
     end)
