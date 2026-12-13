@@ -9,7 +9,9 @@ function cleanItems(list, current)
     end
 
     local already = {}
-    for _, entry in ipairs(current or {}) do already[entry.item] = true end
+    for _, entry in ipairs(current or {}) do
+        already[entry.item] = true
+    end
 
     local clean, seen = {}, {}
     for _, entry in ipairs(list) do
@@ -62,7 +64,8 @@ function cleanSearch(entry)
             return nil, Kora.lang('anim_dict_clip_required')
         end
         if dict then
-            anim = { dict = dict, clip = clip, flag = inRange(entry.anim.flag, 0, 65535, true) or DefaultSearch.anim.flag }
+            anim =
+                { dict = dict, clip = clip, flag = inRange(entry.anim.flag, 0, 65535, true) or DefaultSearch.anim.flag }
         else
             anim = false
         end
@@ -79,8 +82,16 @@ function cleanSearch(entry)
         disable = {}
         for _, option in ipairs(ProgressDisableOptions) do
             local on = entry.disable[option.value] == true
-            if not on then for _, key in ipairs(entry.disable) do if key == option.value then on = true end end end
-            if on then disable[option.value] = true end
+            if not on then
+                for _, key in ipairs(entry.disable) do
+                    if key == option.value then
+                        on = true
+                    end
+                end
+            end
+            if on then
+                disable[option.value] = true
+            end
         end
     else
         return nil, Kora.lang('invalid_disabled_controls')
@@ -125,11 +136,19 @@ function cleanProps(list)
         end
 
         local time, anim, disable = cleanSearch(entry)
-        if not time then return nil, anim end
+        if not time then
+            return nil, anim
+        end
 
         clean[#clean + 1] = {
-            model = model, offset = offset, heading = heading, list = listId, label = trim(entry.label, 48),
-            time = time, anim = anim, disable = disable,
+            model = model,
+            offset = offset,
+            heading = heading,
+            list = listId,
+            label = trim(entry.label, 48),
+            time = time,
+            anim = anim,
+            disable = disable,
             progressLabel = trim(entry.progressLabel, 48) or DefaultSearch.progressLabel,
         }
     end
@@ -244,23 +263,39 @@ function readSetup(raw)
     local stored = decodeJson(raw, {})
     local props = {}
     for _, entry in ipairs(type(stored.props) == 'table' and stored.props or {}) do
-        if type(entry) == 'table' and not (validId(entry.list) and Lists[entry.list]) then entry.list = nil end -- its list was deleted
+        if type(entry) == 'table' and not (validId(entry.list) and Lists[entry.list]) then
+            entry.list = nil
+        end -- its list was deleted
         local clean = cleanProps({ entry })
-        if clean and clean[1] then props[#props + 1] = clean[1] end
+        if clean and clean[1] then
+            props[#props + 1] = clean[1]
+        end
     end
-    return { exit = cleanVec(stored.exit, 500.0), props = props, breakItem = cleanName(stored.breakItem, 64, patterns.name) or nil }
+    return {
+        exit = cleanVec(stored.exit, 500.0),
+        props = props,
+        breakItem = cleanName(stored.breakItem, 64, patterns.name) or nil,
+    }
 end
 
 function readHouse(id, raw)
     local stored = decodeJson(raw, {})
     local coords = cleanEntrance(stored.coords)
-    if not (coords and type(stored.shell) == 'string') then return nil end
+    if not (coords and type(stored.shell) == 'string') then
+        return nil
+    end
 
     return cleanHouseDetails({
-        label = stored.label or id, minPolice = stored.minPolice or 0, cooldown = stored.cooldown or 0,
-        security = stored.security, breakItem = stored.breakItem, securityItem = stored.securityItem, lowerZ = stored.lowerZ,
+        label = stored.label or id,
+        minPolice = stored.minPolice or 0,
+        cooldown = stored.cooldown or 0,
+        security = stored.security,
+        breakItem = stored.breakItem,
+        securityItem = stored.securityItem,
+        lowerZ = stored.lowerZ,
         timeLimit = type(stored.hours) == 'table',
-        timeFrom = type(stored.hours) == 'table' and stored.hours.from, timeTo = type(stored.hours) == 'table' and stored.hours.to,
+        timeFrom = type(stored.hours) == 'table' and stored.hours.from,
+        timeTo = type(stored.hours) == 'table' and stored.hours.to,
     }, { shell = stored.shell, coords = coords })
 end
 
@@ -309,17 +344,24 @@ function cleanRegisters(list)
         end
 
         local time, anim, disable = cleanSearch(entry)
-        if not time then return nil, anim end
+        if not time then
+            return nil, anim
+        end
 
-        local chance = entry.stickyChance == nil and Config.Robberies.Store.defaults.stickyNoteChance or inRange(entry.stickyChance, 0, 100, true)
+        local chance = entry.stickyChance == nil and Config.Robberies.Store.defaults.stickyNoteChance
+            or inRange(entry.stickyChance, 0, 100, true)
         if not chance then
             return nil, Kora.lang('sticky_chance_range')
         end
 
         clean[#clean + 1] = {
-            coords = coords, stickyChance = chance, label = trim(entry.label, 48),
+            coords = coords,
+            stickyChance = chance,
+            label = trim(entry.label, 48),
             progressLabel = trim(entry.progressLabel, 48) or 'Robbing Register...',
-            time = time, anim = anim, disable = disable,
+            time = time,
+            anim = anim,
+            disable = disable,
         }
     end
     return clean
@@ -353,16 +395,22 @@ function readStore(id, raw)
         label = stored.label or id,
         minPolice = stored.minPolice or Config.Robberies.Store.defaults.minPolice or 0,
     }, { registers = {}, safes = {} })
-    if not store then return nil end
+    if not store then
+        return nil
+    end
 
     -- a bad entry is skipped, never trusted
     for _, entry in ipairs(type(stored.registers) == 'table' and stored.registers or {}) do
         local clean = cleanRegisters({ entry })
-        if clean and clean[1] then store.registers[#store.registers + 1] = clean[1] end
+        if clean and clean[1] then
+            store.registers[#store.registers + 1] = clean[1]
+        end
     end
     for _, entry in ipairs(type(stored.safes) == 'table' and stored.safes or {}) do
         local clean = cleanSafes({ entry })
-        if clean and clean[1] then store.safes[#store.safes + 1] = clean[1] end
+        if clean and clean[1] then
+            store.safes[#store.safes + 1] = clean[1]
+        end
     end
     return store
 end
