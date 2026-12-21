@@ -1,37 +1,53 @@
 function decodeJson(raw, fallback)
-    if type(raw) ~= 'string' or raw == '' then return fallback end
+    if type(raw) ~= 'string' or raw == '' then
+        return fallback
+    end
     local ok, decoded = pcall(json.decode, raw)
     return ok and type(decoded) == 'table' and decoded or fallback
 end
 
 function trim(value, max)
-    if type(value) ~= 'string' or not value:match('%S') then return nil end
+    if type(value) ~= 'string' or not value:match('%S') then
+        return nil
+    end
     return value:match('^%s*(.-)%s*$'):sub(1, max)
 end
 
 function inRange(value, min, max, whole)
     local n = tonumber(value)
-    if not n or n ~= n or n < min or n > max then return nil end
+    if not n or n ~= n or n < min or n > max then
+        return nil
+    end
     return whole and math.floor(n) or n
 end
 
 function cleanName(value, max, pattern)
     local text = trim(value, max)
-    if not text then return nil end
+    if not text then
+        return nil
+    end
     return text:match(pattern) and text or false
 end
 
 function cleanVec(value, limit)
-    if type(value) ~= 'table' then return nil end
+    if type(value) ~= 'table' then
+        return nil
+    end
     limit = limit or 10000.0
     local x, y, z = inRange(value.x, -limit, limit), inRange(value.y, -limit, limit), inRange(value.z, -limit, limit)
-    if x and y and z then return { x = x, y = y, z = z } end
+    if x and y and z then
+        return { x = x, y = y, z = z }
+    end
 end
 
 function copyTable(value)
-    if type(value) ~= 'table' then return value end
+    if type(value) ~= 'table' then
+        return value
+    end
     local copy = {}
-    for key, inner in pairs(value) do copy[key] = copyTable(inner) end
+    for key, inner in pairs(value) do
+        copy[key] = copyTable(inner)
+    end
     return copy
 end
 
@@ -47,7 +63,9 @@ end
 function makeId(label, isTaken)
     local base = label:lower():gsub('[^%w]+', '_'):gsub('^_+', ''):gsub('_+$', '')
     base = base:sub(1, 36)
-    if base == '' then base = 'new' end
+    if base == '' then
+        base = 'new'
+    end
 
     local id, n = base, 1
     while isTaken(id) do
@@ -58,8 +76,12 @@ function makeId(label, isTaken)
 end
 
 function allItems()
-    local ok, items = pcall(function() return exports['qb-core']:GetShared('Items') end)
-    if ok and type(items) == 'table' then return items end
+    local ok, items = pcall(function()
+        return exports['qb-core']:GetShared('Items')
+    end)
+    if ok and type(items) == 'table' then
+        return items
+    end
     items = exports.kora_core:getShared('items')
     return type(items) == 'table' and items or {}
 end
@@ -70,8 +92,11 @@ end
 
 function itemEntry(shared, name)
     local info = shared[name]
-    if type(info) ~= 'table' then return nil end
-    local image = type(info.image) == 'string' and info.image ~= '' and ('nui://kora_inventory/images/' .. info.image) or nil
+    if type(info) ~= 'table' then
+        return nil
+    end
+    local image = type(info.image) == 'string' and info.image ~= '' and ('nui://kora_inventory/images/' .. info.image)
+        or nil
     return { label = tostring(info.label or name), image = image }
 end
 
@@ -86,21 +111,31 @@ function searchItems(query, isAdded)
     for name in pairs(shared) do
         local entry = type(name) == 'string' and itemEntry(shared, name)
         if entry and (name:lower():find(needle, 1, true) or entry.label:lower():find(needle, 1, true)) then
-            results[#results + 1] = { name = name, label = entry.label, image = entry.image, added = isAdded(name) == true }
+            results[#results + 1] =
+                { name = name, label = entry.label, image = entry.image, added = isAdded(name) == true }
         end
     end
 
     table.sort(results, function(a, b)
         local la, lb = a.label:lower(), b.label:lower()
-        if la ~= lb then return la < lb end
+        if la ~= lb then
+            return la < lb
+        end
         return a.name < b.name
     end)
     local total = #results
-    while #results > Limits.searchResults do results[#results] = nil end
+    while #results > Limits.searchResults do
+        results[#results] = nil
+    end
     return { results = results, total = total }
 end
 
-local tables = { lists = 'kora_robberies_lists', shells = 'kora_robberies_shells', houses = 'kora_robberies_houses', stores = 'kora_robberies_stores' }
+local tables = {
+    lists = 'kora_robberies_lists',
+    shells = 'kora_robberies_shells',
+    houses = 'kora_robberies_houses',
+    stores = 'kora_robberies_stores',
+}
 function dbSave(kind, id, data)
     local name = tables[kind]
     if not name then
@@ -127,9 +162,13 @@ function dbRows(kind)
 end
 
 function isNear(src, coords, radius)
-    if not coords then return false end
+    if not coords then
+        return false
+    end
     local x, y, z = tonumber(coords.x), tonumber(coords.y), tonumber(coords.z)
-    if not (x and y and z) then return false end
+    if not (x and y and z) then
+        return false
+    end
     return Kora.distance.player(src, vec3(x, y, z), radius or 5.0)
 end
 
@@ -141,12 +180,16 @@ end
 function startCooldown(src, key, duration)
     cooldowns[key] = cooldowns[key] or {}
     cooldowns[key][src] = true
-    SetTimeout(duration, function() cooldowns[key][src] = nil end)
+    SetTimeout(duration, function()
+        cooldowns[key][src] = nil
+    end)
 end
 
 AddEventHandler('playerDropped', function()
     local src = source
-    for _, timers in pairs(cooldowns) do timers[src] = nil end
+    for _, timers in pairs(cooldowns) do
+        timers[src] = nil
+    end
 end)
 
 local warned = false
@@ -157,7 +200,10 @@ function playerJob(src)
     if type(job) ~= 'table' then
         if not warned then
             warned = true
-            Kora.logging.warn('police.job_unreadable', 'Could not read a player job, so no police are counted. Fix playerJob() in server/_functions.lua.')
+            Kora.logging.warn(
+                'police.job_unreadable',
+                'Could not read a player job, so no police are counted. Fix playerJob() in server/_functions.lua.'
+            )
         end
         return nil, false
     end
@@ -168,7 +214,9 @@ function PoliceOnDuty()
     local count = 0
     for _, id in ipairs(GetPlayers()) do
         local name, onDuty = playerJob(tonumber(id))
-        if name == Config.Robberies.House.defaults.policeJob and onDuty then count = count + 1 end
+        if name == Config.Robberies.House.defaults.policeJob and onDuty then
+            count = count + 1
+        end
     end
     return count
 end
